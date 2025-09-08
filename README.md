@@ -1,20 +1,17 @@
+
 # 🌱 FertilizerAI - AI-Powered Fertilizer Prediction System
 
-A comprehensive CNN-based multi-output model that predicts fertilizer type and quantity from plant images, designed specifically for farmers and agricultural enthusiasts.
+A deep learning system that predicts fertilizer type and quantity from plant images, designed for farmers and agricultural enthusiasts. Now fully focused on real-world data and streamlined for easy training and deployment.
 
 ## 🚀 Features
 
-- **Dual Output Model**: Simultaneously predicts fertilizer type (classification) and quantity (regression)
-- **High Accuracy**: Achieves >90% accuracy on fertilizer type classification
-- **Real-time Prediction**: Fast inference with <2 second response time
-- **User-friendly Web Interface**: Intuitive Flask-based web application
-- **Comprehensive Recommendations**: Detailed fertilizer application guidance
-- **Visual Analytics**: Interactive charts and visualizations
-- **Mobile Responsive**: Works seamlessly on all devices
+- **Dual Output Model**: Predicts fertilizer type (classification) and quantity (regression)
+- **Real Data Training**: Uses real datasets (e.g., from Kaggle) for robust performance
+- **User-friendly Web Interface**: Flask-based web app for easy predictions
+- **Fast Inference**: Real-time results for uploaded plant images
 
-## 🏗️ Architecture
+## 🏗️ Model Architecture
 
-### Model Architecture
 ```
 Input Image (224x224x3)
     ↓
@@ -24,12 +21,10 @@ Global Average Pooling
     ↓
 Shared Dense Layers (512 → 256)
     ↓
-┌─────────────────┬─────────────────┐
-│ Classification  │ Regression      │
-│ Head            │ Head            │
-│ (Fertilizer     │ (Quantity       │
-│  Type)          │  in grams)      │
-└─────────────────┴─────────────────┘
+┌───────────────┬───────────────┐
+│ Classification│ Regression    │
+│ Head          │ Head          │
+└───────────────┴───────────────┘
 ```
 
 ### Supported Fertilizer Types
@@ -42,28 +37,84 @@ Shared Dense Layers (512 → 256)
 - Organic
 - Liquid Fertilizer
 
-## 📦 Installation
+## 📦 Installation & Setup
 
 ### Prerequisites
 - Python 3.8+
 - TensorFlow 2.15+
-- CUDA (optional, for GPU acceleration)
+- Kaggle account & API token (for dataset download)
 
 ### Quick Start
 ```bash
+
 # Clone the repository
-git clone https://github.com/yourusername/fertilizer-ai.git
-cd fertilizer-ai
+git clone https://github.com/SharugasR/fertilizer_quantity_prediction.git
+cd fertilizer_quantity
 
 # Install dependencies
 pip install -r requirements.txt
+```
 
-# Create synthetic dataset and train model
-python train_model.py --num-samples 1000 --epochs 30
+### Kaggle API Setup
+1. Go to your Kaggle account settings and create a new API token. This downloads `kaggle.json`.
+2. Place `kaggle.json` in `C:\Users\<YourUsername>\.kaggle\` (Windows) or `~/.kaggle/` (Linux/Mac).
+3. Install the Kaggle CLI if not already installed:
+   ```bash
+   pip install kaggle
+   ```
 
-# Run the web application
+## 🧪 Training with Real Data
+
+1. **Edit the dataset slug** in `train_model.py`:
+   ```python
+   kaggle_dataset = "your-kaggle-username/your-dataset-name"
+   ```
+   Replace with your actual Kaggle dataset slug.
+
+2. **Run the training script:**
+   ```bash
+   python train_model.py
+   ```
+   This will:
+   - Download the dataset from Kaggle
+   - Prepare the data
+   - Train and save the model
+
+## 🌐 Web Application
+
+To use the web interface for predictions:
+```bash
 python app.py
 ```
+Then open the provided local URL (e.g., http://127.0.0.1:5000/) in your browser.
+
+## 📁 Project Structure
+
+
+```
+fertilizer_quantity/
+├── app.py                        # Flask web application
+├── fertilizer_prediction_model.py # Core ML model
+├── train_model.py                # Training pipeline (real data only)
+├── requirements.txt              # Python dependencies
+├── README.md                     # Project documentation
+├── templates/                    # HTML templates for web app
+├── uploads/                      # User-uploaded images
+├── .gitignore                    # Git ignore file
+└── ... (model weights, config files, etc.)
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Please open issues or pull requests for improvements.
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+**Empowering farmers with AI-driven insights for better crop management and sustainable agriculture.**
 
 ### Docker Installation
 ```bash
